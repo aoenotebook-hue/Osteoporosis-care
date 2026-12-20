@@ -2033,10 +2033,17 @@
           value: fraxFactorValue(factor, profile, answers)
         };
       }),
-      recordedMajorRisk: typeof answers.majorFractureRisk === 'number' ? answers.majorFractureRisk : null,
-      recordedHipRisk: typeof answers.hipFractureRisk === 'number' ? answers.hipFractureRisk : null,
+      // FRAX never gives 0 % for a major fracture: a 0 there is a box filled in
+      // for want of a result, so neither figure counts as the doctor's.
+      recordedMajorRisk: fraxRecordUsable(answers) && typeof answers.majorFractureRisk === 'number' ? answers.majorFractureRisk : null,
+      recordedHipRisk: fraxRecordUsable(answers) && typeof answers.hipFractureRisk === 'number' ? answers.hipFractureRisk : null,
       recordedOn: answers.recordedOn || null
     };
+  }
+
+  function fraxRecordUsable(answers) {
+    if (answers.majorFractureRisk === 0) return false;
+    return typeof answers.majorFractureRisk === 'number' || typeof answers.hipFractureRisk === 'number';
   }
 
   function fraxWorksheetComplete(worksheet) {

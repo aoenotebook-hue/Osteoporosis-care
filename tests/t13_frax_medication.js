@@ -1,3 +1,4 @@
+var fs = require('fs');
 var path = require('path');
 var core = require(path.join(__dirname, '..', 'app-core.js'));
 var helpers = require('./helpers');
@@ -75,6 +76,23 @@ function run() {
       var without = core.buildFraxWorksheet(WOMAN_74, {});
       helpers.assertEqual(without.recordedMajorRisk, null);
       helpers.assertEqual(without.recordedHipRisk, null);
+    }
+  });
+
+  cases.push({
+    name: 'a 0 % major-fracture result is not taken as the doctor\'s FRAX result',
+    fn: function () {
+      // Seen on the live sheet: an 82-year-old with osteoporosis sent 0 and 0.
+      var zero = core.buildFraxWorksheet(WOMAN_74, { weightKg: 55, heightCm: 158, majorFractureRisk: 0, hipFractureRisk: 0 });
+      helpers.assertEqual(zero.recordedMajorRisk, null);
+      helpers.assertEqual(zero.recordedHipRisk, null);
+      helpers.assertEqual(core.fractureRiskToShow(zero).isOfficial, false, 'the card falls back to the estimate');
+      var hipOnly = core.buildFraxWorksheet(WOMAN_74, { hipFractureRisk: 0 });
+      helpers.assertEqual(hipOnly.recordedHipRisk, 0, 'a hip figure of 0 on its own can be real');
+      helpers.assertEqual(hipOnly.recordedMajorRisk, null);
+      var ui = fs.readFileSync(path.join(__dirname, '..', 'app-ui.js'), 'utf8');
+      helpers.assert(/if \(state\.frax\.majorFractureRisk === 0\) \{ flagOutOfRange\('fraxMajor'\); return; \}/.test(ui), 'typing 0 must be pointed out, not sent');
+      helpers.assert(/state\.frax\.majorFractureRisk = newMajor;/.test(ui), 'emptying the box must take the figure away');
     }
   });
 
