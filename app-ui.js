@@ -1748,9 +1748,14 @@
 
     state.frax.weightKg = isNaN(weightValue) ? undefined : weightValue;
     state.frax.heightCm = isNaN(heightValue) ? undefined : heightValue;
-    if (!isNaN(majorValue)) state.frax.majorFractureRisk = majorValue;
-    if (!isNaN(hipValue)) state.frax.hipFractureRisk = hipValue;
-    if (!isNaN(majorValue) || !isNaN(hipValue)) state.frax.recordedOn = todayStr();
+    // An emptied box takes the figure away; keeping the old one left a wrong
+    // result stuck on the card with no way to take it back.
+    var newMajor = isNaN(majorValue) ? undefined : majorValue;
+    var newHip = isNaN(hipValue) ? undefined : hipValue;
+    if (newMajor === undefined && newHip === undefined) state.frax.recordedOn = undefined;
+    else if (newMajor !== state.frax.majorFractureRisk || newHip !== state.frax.hipFractureRisk) state.frax.recordedOn = todayStr();
+    state.frax.majorFractureRisk = newMajor;
+    state.frax.hipFractureRisk = newHip;
   }
 
   function renderFraxForm() {
@@ -3330,6 +3335,9 @@
 
     } else if (action === 'save-frax') {
       collectFraxInputs();
+      // 0 % is what gets typed when there is no result to copy; say so rather
+      // than quietly sending the app's estimate in its place.
+      if (state.frax.majorFractureRisk === 0) { flagOutOfRange('fraxMajor'); return; }
       // The tool column says which of the two the figures are, so an estimate
       // is never read back off the sheet as though a clinician had run FRAX.
       var fraxRecord = fraxRecordNow();
