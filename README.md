@@ -216,7 +216,7 @@ replacing anything already there.
 4. Confirm it took: open the `/exec` URL in a browser. It answers
 
    ```json
-   {"ok":true,"service":"osteoporosis-care","protocol":3,"tokenConfigured":true,"sheets":[...],"version":"2026-10-07"}
+   {"ok":true,"service":"osteoporosis-care","protocol":3,"tokenConfigured":true,"sheets":[...],"version":"2026-12-20"}
    ```
 
 5. **Check the deployed backend**, from any computer with Node 18 or later:
@@ -269,10 +269,12 @@ Thai and English and dates in the Buddhist era (25 ก.ย. 2569). "Needs
 attention" uses only the app's own cut-offs: an injured fall or two falls in
 12 months, height down 2 cm or more since the first measurement, TUG of
 12 seconds or more, chair stands below the norm for age and sex, missed
-doses at the last check-in, and a phone waiting in Devices.
+doses at the last check-in, a phone waiting in Devices, and a FRAX result
+of 0 % (boxes filled in without a real result).
 
-The two tabs are rebuilt each time the spreadsheet is opened, and from the
-menu **ดูแลกระดูกพรุน → อัปเดตผลผู้ป่วย** while it is open. They show only
+The two tabs are rebuilt each time a patient's record arrives, each time the
+spreadsheet is opened in a browser (the Sheets phone app does not do this),
+and from the menu **ดูแลกระดูกพรุน → อัปเดตผลผู้ป่วย** while it is open. They show only
 each record's current version and nothing from a `revoked` phone. They hold
 nothing of their own: an edit made there is gone at the next rebuild, so
 correct a result in the app, not in the sheet. Rebuilding never changes the
