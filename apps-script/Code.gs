@@ -63,7 +63,7 @@
  * patient's): set it to "revoked"; it then cannot write or register again.
  */
 
-var SCRIPT_VERSION = '2026-10-07';
+var SCRIPT_VERSION = '2026-12-20';
 var SHARED_TOKEN = 'mQ6tfi1HQa0fBNbhzt2AoVk_YKMfmX5v';
 var MAX_TEXT = 200;
 var MAX_BODY = 20000;
@@ -408,8 +408,19 @@ function doPost(e) {
     if (payload.token !== SHARED_TOKEN) {
       return refuse('invalid token — the app and this script are using different SHARED_TOKEN values');
     }
-    if (payload.request === 'release') return handleRelease(payload);
-    return payload.type === undefined ? handleRegistration(payload) : handleRecord(payload);
+    rowsWritten = false;
+    var reply;
+    if (payload.request === 'release') reply = handleRelease(payload);
+    else reply = payload.type === undefined ? handleRegistration(payload) : handleRecord(payload);
+    // The readable tabs used to change only when the file was opened in a
+    // browser, which the Sheets phone app never does: staff saw a month-old
+    // summary. Still under the lock, so two rebuilds never interleave.
+    if (rowsWritten) {
+      try { refreshPatientResults(); } catch (refreshErr) {
+        if (typeof console !== 'undefined') console.log('refreshPatientResults: ' + refreshErr);
+      }
+    }
+    return reply;
   } catch (err) {
     return refuse(String(err).slice(0, MAX_TEXT));
   } finally {
@@ -723,7 +734,11 @@ function audit(patientId, credentialId, request, date, action, detail, receiptId
     request: request, date: date, action: action, detail: detail });
 }
 
+/** Set when a request adds a patient's row (not only an Audit line), so the readable tabs are rebuilt. */
+var rowsWritten = false;
+
 function appendRow(sheetName, values, sheet) {
+  if (sheetName !== 'Audit') rowsWritten = true;
   var target = sheet || openSheet(sheetName, false).sheet;
   target.appendRow(SHEET_COLUMNS[sheetName].map(function (col) { return safeCell(values[col]); }));
 }
@@ -1009,6 +1024,8 @@ function fraxText(row) {
   var major = numberIn(row.majorFractureRisk);
   var hip = numberIn(row.hipFractureRisk);
   if (tool === 'incomplete' || (major === null && hip === null)) return label('fraxTool', 'incomplete');
+  // FRAX never gives 0 % for a major fracture: the boxes were filled in for want of a result.
+  if (major === 0) return 'กระดูกหักสำคัญ 0% — ไม่ใช่ผล FRAX จริง ถามผลจากผู้ป่วยอีกครั้ง';
   var parts = [];
   if (major !== null) parts.push('กระดูกหักสำคัญ ' + formatNumber(major) + '%');
   if (hip !== null) parts.push('สะโพกหัก ' + formatNumber(hip) + '%');
@@ -1199,6 +1216,7 @@ function patientResults(todayYmd) {
     if (tug && numberIn(tug.value) >= RESULT_RULES.tugSlowSeconds) attention.push('ลุกเดินจับเวลา ' + RESULT_RULES.tugSlowSeconds + ' วินาทีขึ้นไป');
     var missed = latestOf(checkins, 'missedDoses');
     if (missed && numberIn(missed.value)) attention.push('ลืมยา');
+    if (frax && numberIn(frax.majorFractureRisk) === 0) attention.push('ผล FRAX เป็น 0% ถามผลจริง');
     if (phone.pending) attention.push('มีโทรศัพท์รอยืนยันในแท็บ Devices');
     if (Object.keys(mismatched).length) attention.push('HN นี้มีโทรศัพท์ที่ปีเกิดหรือเพศไม่ตรงกัน ตรวจสอบก่อนใช้ผล');
 
@@ -1290,12 +1308,12 @@ function writeReadableTab(name, position, title, header, widths, rows, highlight
   sheet.getRange(2, 1, rows.length + 1, header.length).createFilter();
 }
 
-/** Rebuilds สรุปผู้ป่วย and ผลรายครั้ง. Run from the menu, or on its own each time the file opens. */
+/** Rebuilds สรุปผู้ป่วย and ผลรายครั้ง. Run after each new record, from the menu, and each time the file opens in a browser. */
 function refreshPatientResults() {
   var built = patientResults(todayInScriptZone());
   var stamp = 'อัปเดต ' + thaiDateTime(new Date()) +
-    ' · สร้างใหม่จากแท็บข้อมูลทุกครั้งที่เปิดไฟล์ แก้ไขในแท็บนี้จะหายไป · ไม่รวมข้อมูลจากโทรศัพท์ที่ยกเลิก (revoked)' +
-    ' / Rebuilt from the data tabs each time the file opens; edits here are lost.';
+    ' · สร้างใหม่จากแท็บข้อมูลทุกครั้งที่มีข้อมูลเข้าหรือเปิดไฟล์ แก้ไขในแท็บนี้จะหายไป · ไม่รวมข้อมูลจากโทรศัพท์ที่ยกเลิก (revoked)' +
+    ' / Rebuilt from the data tabs as each record arrives and each time the file opens; edits here are lost.';
   writeReadableTab(SUMMARY_TAB, 0, 'สรุปผลผู้ป่วย · ' + built.summary.length + ' คน · ' + stamp,
     SUMMARY_HEADER, SUMMARY_WIDTHS, built.summary, SUMMARY_HEADER.indexOf('ควรดู\nNeeds attention') + 1);
   writeReadableTab(RESULTS_TAB, 1, 'ผลรายครั้ง ใหม่สุดอยู่บน · ' + built.results.length + ' รายการ · ' + stamp,

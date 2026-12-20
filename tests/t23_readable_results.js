@@ -251,6 +251,38 @@ function run() {
     }
   });
 
+  cases.push({
+    name: 'the readable tabs are rebuilt as each record arrives, not only when the file is opened',
+    fn: function () {
+      // The Sheets phone app never runs onOpen: on the live sheet the summary
+      // still said "0 patients" a month after the first patient's records.
+      var b = fake.backend();
+      var p = patient(b, 'TEST-0077001', 1944, 'female');
+      helpers.assert(p.registered.ok, 'registers');
+      helpers.assert(b.sheets[SUMMARY], 'registering alone builds the summary');
+      helpers.assert(/· 1 คน ·/.test(tab(b, SUMMARY)[0][0]), 'the summary counts the new patient');
+      p.send({ date: daysAgo(1), type: 'checkin', heightCm: 150 });
+      helpers.assert(tab(b, RESULTS).some(function (r) { return r[2] === 'ติดตามผล'; }), 'the check-in is listed without opening the file');
+
+      var before = JSON.stringify(b.sheets[SUMMARY].rows);
+      var refused = b.post({ token: 'wrong', schemaVersion: core.PROTOCOL_VERSION, patientId: 'TEST-0077001', date: daysAgo(1), type: 'checkin', heightCm: 1 });
+      helpers.assert(!refused.ok, 'a wrong token is refused');
+      helpers.assertEqual(JSON.stringify(b.sheets[SUMMARY].rows), before, 'a refused request does not rebuild anything');
+    }
+  });
+
+  cases.push({
+    name: 'a 0 % FRAX result is called out for staff, not shown as the patient\'s risk',
+    fn: function () {
+      var b = fake.backend();
+      var p = patient(b, 'TEST-0077002', 1944, 'female');
+      p.send({ date: daysAgo(1), type: 'frax', tool: 'FRAX-official', weightKg: 56, heightCm: 150, bmi: 24.9, majorFractureRisk: 0, hipFractureRisk: 0 });
+      var s = summaryRow(b, 'TEST-0077002');
+      helpers.assert(/ไม่ใช่ผล FRAX จริง/.test(s.FRAX), 'the FRAX column must not read as a real 0 % risk: ' + s.FRAX);
+      helpers.assert(/ผล FRAX เป็น 0%/.test(s['Needs attention']), 'staff are asked to get the real result');
+    }
+  });
+
   return helpers.runSuite('t23_readable_results', cases);
 }
 
