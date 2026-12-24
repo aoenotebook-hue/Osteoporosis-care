@@ -11,23 +11,10 @@ empty placeholder box.
 
 ## Adding a clip
 
-1. Put the file in `media/exercises/` — e.g. `media/exercises/sit_to_stand.mp4`
-   (H.264, portrait 9:16, ≤15 s, no audio needed — the app renders the
-   Thai/English instructions itself) or `sit_to_stand.jpg` for a photo.
-2. Add the entry to `MEDIA_MANIFEST` in `app-core.js`:
-
-```js
-var MEDIA_MANIFEST = {
-  sit_to_stand: { type: 'video', src: 'media/exercises/sit_to_stand.mp4', poster: 'media/exercises/sit_to_stand.jpg' },
-  heel_raises:  { type: 'image', src: 'media/exercises/heel_raises.jpg' }
-};
-```
-
-3. Add the file to `SHELL_FILES` in `sw.js` only if it should be
-   available offline — video files are large, so prefer leaving them to
-   the network.
-
-`type` is `video` or `image`; `poster` is optional and only used for video.
+Name the file after the exercise `id`, such as `sit_to_stand.mp4`, put it in a
+folder and run `node tools/import-media.js <folder>`. It checks the shape
+(9:16 or 16:9) and length, sets the clip to 10 seconds without sound and makes
+a review sheet. Once the clip is approved, run it again with `--write`.
 
 ## Clips to film
 
@@ -48,7 +35,7 @@ var MEDIA_MANIFEST = {
 | hip_hinge | posture | ก้มโดยพับสะโพก | Hip hinge | 1,2,3 | Side angle; flat back is the whole point |
 | chin_tuck | posture | เก็บคาง ยืดคอ | Chin tuck | 1,2,3 | Profile angle shows the cue best |
 | scapular_squeeze | posture | หนีบสะบัก | Shoulder blade squeeze | 1,2,3 | From behind; shoulders stay down |
-| safe_pickup | posture | วิธีหยิบของจากพื้นอย่างปลอดภัย | Picking things up safely | 1,2,3 | Kneel + hand on thigh; contrast with the wrong way |
+| safe_pickup | posture | วิธีหยิบของจากพื้นอย่างปลอดภัย | Picking things up safely | 1,2,3 | Kneel + hand on thigh; never show the wrong way |
 | seated_row_band | posture | ดึงยางยืดโดยหลังตรง | Seated band row | 2,3 | Band anchored at chest height |
 
 17 clips for v1. To add a new exercise: add a row here, add the entry to

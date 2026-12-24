@@ -164,6 +164,7 @@
     doctorSiteOpen: t('เปิดเว็บไซต์', 'Open the website'),
     doctorSiteArticles: t('บทความที่เกี่ยวกับการดูแลของท่าน', 'Articles about your care'),
     clipWatch: t('ดูคลิปสาธิตท่านี้', 'Watch the clip'),
+    clipWatchAnatomy: t('ดูภาพเคลื่อนไหว', 'Watch the animation'),
     clipBackToPicture: t('กลับไปดูรูปภาพ', 'Back to the picture'),
     exerciseNumber: t('ท่าที่', 'Exercise'),
     secSafetyScore: t('คะแนนความปลอดภัยในบ้าน', 'How safe your home is'),
@@ -1262,10 +1263,10 @@
     single_leg_stand_chair: { type: 'video', src: 'media/exercises/single_leg_stand_chair.mp4', poster: 'media/exercises/single_leg_stand_chair.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
     sit_to_stand: { type: 'image', src: 'media/exercises/sit_to_stand.jpg', w: 1050, h: 1400 },
     sit_to_stand_hold: { type: 'video', src: 'media/exercises/sit_to_stand_hold.mp4', poster: 'media/exercises/sit_to_stand_hold.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
-    standing_marching: { type: 'video', src: 'media/exercises/standing_marching.mp4', poster: 'media/exercises/standing_marching.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
+    standing_marching: { type: 'image', src: 'media/exercises/standing_marching.jpg', w: 1050, h: 1400 },
     step_ups: { type: 'image', src: 'media/exercises/step_ups.jpg', w: 1050, h: 1400 },
     tandem_stand: { type: 'image', src: 'media/exercises/tandem_stand.jpg', w: 1050, h: 1400 },
-    tandem_walk: { type: 'video', src: 'media/exercises/tandem_walk.mp4', poster: 'media/exercises/tandem_walk.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
+    tandem_walk: { type: 'image', src: 'media/exercises/tandem_walk.jpg', w: 1050, h: 1400 },
     wall_pushups: { type: 'image', src: 'media/exercises/wall_pushups.jpg', w: 1050, h: 1400 },
     weight_shifts: { type: 'video', src: 'media/exercises/weight_shifts.mp4', poster: 'media/exercises/weight_shifts.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 }
   };
@@ -1313,6 +1314,37 @@
   function getSelfcareMedia(key) {
     var entry = SELFCARE_MEDIA[key];
     return entry && entry.src ? entry : null;
+  }
+
+  /**
+   * Anatomy pictures and animations, one per topic, each with the caption the
+   * app prints under it: the files themselves carry no words. The caption says
+   * "simulated" because these are generated, not scans of anybody.
+   * ANATOMY_MEDIA is filled in by tools/import-media.js once a file has been
+   * approved; until then its place in the app shows nothing.
+   */
+  var ANATOMY_CAPTIONS = {
+    bone_loss: t('ภาพจำลอง: กระดูกปกติมีเนื้อกระดูกสานกันแน่น เมื่อกระดูกพรุน เส้นกระดูกจะบางลงและขาดจากกัน', 'Simulated picture: healthy bone is a dense mesh inside. In osteoporosis the strands thin and break apart.'),
+    spine_fracture: t('ภาพจำลอง: กระดูกสันหลังที่พรุนอาจยุบตัวลง ทำให้หลังค่อมและตัวเตี้ยลง', 'Simulated picture: a weakened spine bone can collapse, which rounds the back and makes you shorter.'),
+    hip_fracture: t('ภาพจำลอง: การล้มอาจทำให้กระดูกสะโพกที่พรุนหักบริเวณคอกระดูก', 'Simulated picture: a fall can break a weakened hip bone at its narrow neck.'),
+    dxa_scan: t('ภาพจำลอง: ตรวจความหนาแน่นกระดูกโดยนอนนิ่ง ๆ แขนของเครื่องเลื่อนผ่านด้านบน ไม่เจ็บ', 'Simulated picture: you lie still while the scanner arm passes above you. It does not hurt.'),
+    slow_breakdown: t('ภาพจำลอง: ยากลุ่มนี้ทำให้เซลล์ที่สลายกระดูกทำงานช้าลง เนื้อกระดูกจึงไม่หายไปเร็ว', 'Simulated picture: this kind of medicine slows the cells that dissolve bone, so less bone is lost.'),
+    build_bone: t('ภาพจำลอง: ยานี้ช่วยให้เซลล์สร้างกระดูกเติมเนื้อกระดูกใหม่', 'Simulated picture: this medicine helps the bone-building cells lay down new bone.'),
+    calcium_absorption: t('ภาพจำลอง: วิตามินดีช่วยให้ลำไส้ดูดซึมแคลเซียมเข้าสู่เลือดไปยังกระดูก', 'Simulated picture: vitamin D helps the gut take calcium into the blood, which carries it to the bones.'),
+    muscle_support: t('ภาพจำลอง: กล้ามเนื้อสะโพกและต้นขาที่แข็งแรงช่วยพยุงกระดูกและทำให้ทรงตัวได้ดี', 'Simulated picture: strong hip and thigh muscles support the bones and keep you steady.')
+  };
+
+  var ANATOMY_MEDIA = {
+  };
+
+  function getAnatomyMedia(key) {
+    var entry = ANATOMY_MEDIA[key];
+    return entry && entry.src ? entry : null;
+  }
+
+  /** Romosozumab also slows breakdown, but building is what sets these two apart. */
+  function medAnatomyKey(med) {
+    return med.id === 'teriparatide' || med.id === 'romosozumab' ? 'build_bone' : 'slow_breakdown';
   }
 
   function getExercisesForPatient(level, avoidTags) {
@@ -2324,6 +2356,10 @@
     SELFCARE_MEDIA: SELFCARE_MEDIA,
     SELFCARE_MEDIA_KEYS: SELFCARE_MEDIA_KEYS,
     getSelfcareMedia: getSelfcareMedia,
+    ANATOMY_CAPTIONS: ANATOMY_CAPTIONS,
+    ANATOMY_MEDIA: ANATOMY_MEDIA,
+    getAnatomyMedia: getAnatomyMedia,
+    medAnatomyKey: medAnatomyKey,
     medCareImageKey: medCareImageKey,
     hasExerciseMedia: hasExerciseMedia,
     getExercisesForPatient: getExercisesForPatient,

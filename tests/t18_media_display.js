@@ -45,6 +45,7 @@ function allEntries() {
   var out = [];
   Object.keys(core.MEDIA_MANIFEST).forEach(function (k) { out.push(['MEDIA_MANIFEST.' + k, core.MEDIA_MANIFEST[k]]); });
   Object.keys(core.SELFCARE_MEDIA).forEach(function (k) { out.push(['SELFCARE_MEDIA.' + k, core.SELFCARE_MEDIA[k]]); });
+  Object.keys(core.ANATOMY_MEDIA).forEach(function (k) { out.push(['ANATOMY_MEDIA.' + k, core.ANATOMY_MEDIA[k]]); });
   return out;
 }
 
@@ -57,7 +58,8 @@ function run() {
       // Two drug photos arrived as transparent PNGs named .jpg; flattening them
       // blindly turned the background black. A real JPEG has no transparency to lose.
       var files = [];
-      ['exercises', 'selfcare', 'meds'].forEach(function (d) {
+      ['exercises', 'selfcare', 'meds', 'anatomy'].forEach(function (d) {
+        if (!fs.existsSync(path.join(root, 'media', d))) return;
         fs.readdirSync(path.join(root, 'media', d)).forEach(function (f) {
           if (/\.jpe?g$/i.test(f)) files.push('media/' + d + '/' + f);
         });

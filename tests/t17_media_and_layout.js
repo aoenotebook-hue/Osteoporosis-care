@@ -28,6 +28,11 @@ function referenced() {
   });
   Object.keys(core.SELFCARE_MEDIA).forEach(function (k) {
     if (core.SELFCARE_MEDIA[k].src) used[core.SELFCARE_MEDIA[k].src] = 1;
+    if (core.SELFCARE_MEDIA[k].poster) used[core.SELFCARE_MEDIA[k].poster] = 1;
+  });
+  Object.keys(core.ANATOMY_MEDIA).forEach(function (k) {
+    used[core.ANATOMY_MEDIA[k].src] = 1;
+    if (core.ANATOMY_MEDIA[k].poster) used[core.ANATOMY_MEDIA[k].poster] = 1;
   });
   core.MED_CLASSES.forEach(function (m) { if (m.photo) used[m.photo] = 1; });
   return used;
