@@ -1250,7 +1250,7 @@
    * uploaded yet. Both the Move tab and the four self-care tabs go through
    * here, so the copy-protection attributes cannot drift apart between them.
    */
-  function mediaBlock(media, altText) {
+  function mediaBlock(media, altText, watchKey) {
     if (!media) return '';
     var isClip = media.type === 'video';
     var still = isClip ? media.poster : media.src;
@@ -1266,7 +1266,7 @@
     html += '</div>';
     if (isClip) {
       html += '<button type="button" class="btn secondary clip-toggle" data-action="toggle-clip" aria-pressed="false">' +
-        '<span class="when-still">▶ ' + esc(tr('clipWatch')) + '</span>' +
+        '<span class="when-still">▶ ' + esc(tr(watchKey || 'clipWatch')) + '</span>' +
         '<span class="when-clip">🖼️ ' + esc(tr('clipBackToPicture')) + '</span></button>';
     }
     return html;
@@ -1301,6 +1301,14 @@
   /** The self-care half: nothing renders until the file exists. */
   function selfcareMedia(key, altText) {
     return mediaBlock(C.getSelfcareMedia(key), altText);
+  }
+
+  /** An anatomy picture or animation with its caption; nothing until the file exists. */
+  function anatomyMedia(key) {
+    var media = C.getAnatomyMedia(key);
+    if (!media) return '';
+    var caption = loc(C.ANATOMY_CAPTIONS[key]);
+    return mediaBlock(media, caption, 'clipWatchAnatomy') + '<p class="muted">' + esc(caption) + '</p>';
   }
 
   function sectionHead(icon, titleKey, subKey) {
@@ -1889,6 +1897,7 @@
     }
 
     html += infoCard('💡', 'drugWhatItDoes', med.whatItDoes);
+    html += anatomyMedia(C.medAnatomyKey(med));
     html += sectionHead('📋', 'secDrugHowTo');
     html += selfcareMedia(C.medCareImageKey(med), loc(med.name));
     html += infoCard('📋', 'drugHowToTake', med.instructions);
@@ -2152,7 +2161,7 @@
         return '<li><span class="il-ico">' + f.icon + '</span><span>' + esc(loc(f.name)) + '</span></li>';
       }).join('') +
       '</ul>' +
-      '<p class="field-hint">' + esc(tr('foodSunWhy')) + '</p>' +
+      '<p class="field-hint">' + esc(tr('foodSunWhy')) + '</p>' + anatomyMedia('calcium_absorption') +
       '</div>';
     return html;
   }
@@ -2315,7 +2324,7 @@
     var html = '<h1>' + esc(tr('tabTitleMove')) + '</h1>';
     html += '<div class="card accent"><span class="badge level">' + esc(tr('balanceLevel' + level)) + '</span>' +
       '<p style="margin-top:10px;">' + esc(tr('moveIntro')) + '</p>' +
-      '<p class="muted">🚶 ' + esc(tr('moveWalking')) + '</p></div>';
+      '<p class="muted">🚶 ' + esc(tr('moveWalking')) + '</p>' + anatomyMedia('muscle_support') + '</div>';
 
     groups.forEach(function (group) {
       html += sectionHead(group.icon, group.labelKey);
@@ -2376,6 +2385,7 @@
     }
     html += '</div>';
 
+    html += anatomyMedia('hip_fracture');
     html += sectionHead('🔍', 'secSafetyRooms');
     rooms.forEach(function (room) {
       html += '<div class="card"><div class="card-head"><span class="ico">' + room.icon + '</span><h3>' + esc(tr(room.labelKey)) + '</h3></div>';
@@ -2509,7 +2519,7 @@
     else if (latest) html += '<p class="status-line good">✓ ' + esc(tr('heightLossOk')) + '</p>';
     html += '<label>' + esc(tr('heightCurrent')) + '</label>' + heightWheel('heightInput') +
       '<button type="button" class="btn secondary" style="margin-top:10px;" data-action="save-height">' + esc(tr('save')) + '</button>' +
-      '<p class="muted">' + esc(tr('heightEvery6Months')) + '</p></div>';
+      '<p class="muted">' + esc(tr('heightEvery6Months')) + '</p>' + anatomyMedia('spine_fracture') + '</div>';
     return html;
   }
 
@@ -2705,11 +2715,11 @@
     var html = '<h1>' + esc(tr('tabTitleKnowledge')) + '</h1>';
     html += doctorSiteCard();
     html += sectionHead('📖', 'secLearnBasics');
-    [['learnWhatIsTitle', 'boneWhatIsBody', '🦴', null], ['learnTScoreTitle', 'learnTScoreBody', '📊', null],
-     ['learnScreeningTitle', 'learnScreeningBody', '🩻', 'learnScreening'], ['learnMedMattersTitle', 'learnMedMattersBody', '💊', null],
+    [['learnWhatIsTitle', 'boneWhatIsBody', '🦴', null, 'bone_loss'], ['learnTScoreTitle', 'learnTScoreBody', '📊', null],
+     ['learnScreeningTitle', 'learnScreeningBody', '🩻', 'learnScreening', 'dxa_scan'], ['learnMedMattersTitle', 'learnMedMattersBody', '💊', null],
      ['learnExpectTitle', 'learnExpectBody', '🎯', null]].forEach(function (panel) {
       html += '<div class="card"><div class="card-head"><span class="ico">' + panel[2] + '</span><h3>' + esc(tr(panel[0])) + '</h3></div>' +
-        '<p>' + esc(tr(panel[1])) + '</p>' + (panel[3] ? bulletList(panel[3]) : '') + '</div>';
+        '<p>' + esc(tr(panel[1])) + '</p>' + (panel[3] ? bulletList(panel[3]) : '') + (panel[4] ? anatomyMedia(panel[4]) : '') + '</div>';
     });
     html += sectionHead('🔗', 'secLearnMore');
     html += '<div class="card link-list">' + C.RESOURCE_LINKS.map(function (link) {

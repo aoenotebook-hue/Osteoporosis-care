@@ -1,99 +1,356 @@
-# Every Media File in the App
+# Prompts for every picture and clip
 
-All 53 media files the app can use, **in filename order**, each with a
-complete prompt to paste into an AI tool. Every one of these has now been
-produced and wired into the app; the file is kept so any of them can be
-regenerated in the same style.
+One photographic style, the same two people throughout, and 10-second clips.
+The files in the app now are still the older drawings; each stays until its
+replacement has been approved by the doctor.
 
-| | Files |
+Nothing here is in the app until `tools/import-media.js` has put it there.
+
+## Making them with Google AI Pro
+
+These steps can be followed by a person, or by Claude working in Chrome on the
+Mac where Google is already signed in.
+
+1. Open Google Flow, and read the credits left this month and the price of one
+   clip **on the screen**. Prices change; do not rely on a figure written down.
+2. **Never buy credits, turn on top-ups or change the plan.** Stop at 100
+   credits left and carry on next month.
+3. Make the two reference pictures below first. The doctor approves them before
+   anything else is made, because everyone in the app will look like them.
+4. Make each picture, attaching the matching reference picture. Look at it
+   against its "must be" lines and make it again if it is wrong.
+5. Make a clip only from an approved picture. Use the cheapest model that takes
+   a starting picture; where the prompt says LAST frame, one that takes an end
+   picture. Choose 10 seconds, or 8 where 10 is not offered: the
+   import tool slows 8 to 10. Turn sound off.
+6. If one clip is wrong twice in the same way, stop and film it instead
+   (`osteo-video-clip-list.md`).
+7. Save every file into one folder, named exactly as below without the folder
+   part: `heel_raises.png`, `heel_raises.mp4`, `anat_bone_loss.png`.
+8. Run `node tools/import-media.js <folder>`. It checks shape and length and
+   makes a review sheet for each clip.
+9. The doctor looks at every picture and clip. Only then run it again with
+   `--write`, which replaces the old files, and run `node tests/run_all.js`.
+
+Never upload a patient's photograph, name or scan to any of these tools.
+
+## Order to make them in
+
+Pictures first, all of them, so the app changes style once. Then clips:
+
+1. Clips that replace a missing or weak one: `standing_marching`, `tandem_walk`, `single_leg_stand_chair`, `sit_to_stand_hold`, `hip_hinge`.
+2. Anatomy: `anat_bone_loss`, `anat_spine_fracture`, `anat_hip_fracture`, `anat_dxa_scan`, `anat_slow_breakdown`, `anat_build_bone`, `anat_calcium_absorption`, `anat_muscle_support`.
+3. Exercises that have never had a clip: `backward_walk`, `heel_raises`, `hip_abduction`, `sit_to_stand`, `step_ups`, `tandem_stand`, `wall_pushups`.
+4. The remaining exercises: `chin_tuck`, `safe_pickup`, `scapular_squeeze`, `seated_row_band`, `weight_shifts`.
+
+That is 25 clips. The self-care clips at the end of this file are optional.
+
+## The two people
+
+### `reference_woman.png` (kept outside the app)
+
+```
+Photorealistic full-length photograph of one Thai woman aged about 75, seen from the front, and beside it the same woman from the side and from behind, on a plain very light blue-grey background. Grey hair in a chin-length bob, kind lined face, average build, upright posture. Pale blue long-sleeved top, loose navy trousers, navy flat closed shoes with non-slip soles. Hands relaxed and visible. Soft daylight, natural skin. A fictional person who does not resemble anyone famous. No text, no logos.
+```
+
+### `reference_man.png` (kept outside the app)
+
+```
+Photorealistic full-length photograph of one Thai man aged about 72, seen from the front, and beside it the same man from the side and from behind, on a plain very light blue-grey background. Short grey hair, kind lined face, average build, upright posture. Pale blue short-sleeved polo shirt, loose navy trousers, navy flat closed shoes with non-slip soles. Hands relaxed and visible. Soft daylight, natural skin. A fictional person who does not resemble anyone famous. No text, no logos.
+```
+
+The photographs of medicine boxes in `media/meds/` are real and stay as they
+are. Never generate a medicine box.
+
+## Anatomy
+
+Each one appears in the app, with a caption saying it is a simulated picture,
+as soon as its file is imported:
+
+| File | Where it shows |
 |---|---|
-| Exercise stills | 17 |
-| Exercise clips | 17 |
-| Self-care stills | 14 |
-| Self-care clips | 3 |
-| App icons | 2 |
-| **Total** | **53** |
+| `anat_bone_loss` | Learn, "what is osteoporosis" |
+| `anat_dxa_scan` | Learn, who should be scanned |
+| `anat_spine_fracture` | Track, height |
+| `anat_hip_fracture` | Safety, above the rooms |
+| `anat_slow_breakdown` | Medicine, for the oral bisphosphonates, denosumab and zoledronate |
+| `anat_build_bone` | Medicine, for teriparatide and romosozumab |
+| `anat_calcium_absorption` | Food, vitamin D |
+| `anat_muscle_support` | Move, introduction |
 
-## Before you start
+### `anat_bone_loss.png`
 
-- **Filenames are exact.** The app looks each exercise file up by its `id`.
-  A renamed file does not error — it simply never appears.
-- **Stills first, clips later.** The app is complete and useful with images
-  alone, and each still doubles as its clip's poster frame, so nothing is
-  wasted. No separate poster file is ever needed.
-- **Start each clip from its approved still** if your tool does image-to-video.
-  It fixes the style to match the app and starts the model from a pose that is
-  already clinically correct.
-- **AI video is a weaker bet than AI stills.** A still either has a flat back or
-  it does not; ten seconds of motion has far more chances to morph a limb.
-  Review clips frame by frame, and if one fails twice on the same fault, film
-  it instead — `osteo-video-clip-list.md` has the camera angle for each.
-- **Check every file as a clinician.** These prompts describe correct technique,
-  but tools get joint angles wrong. Whatever is on screen is what a patient copies.
+**Healthy bone and porous bone** · image · 16:9 landscape
 
----
+```
+Two cut-open blocks of the same spongy bone from inside a human vertebra, side by side at the same scale. LEFT: healthy bone, a dense connected honeycomb of thick plates and rods with small gaps. RIGHT: osteoporotic bone, thin rods, many of them broken or missing, with large empty gaps.
 
-## Checklist — all 53 files in order
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
 
-| # | File | Type | Format |
-|---|---|---|---|
-| 1 | `icon-192.png` | icon | 192px square |
-| 2 | `icon-512.png` | icon | 512px square |
-| 3 | `media/exercises/backward_walk.jpg` | image | 3:4 portrait |
-| 4 | `media/exercises/backward_walk.mp4` | video | 9:16 portrait · 10s |
-| 5 | `media/exercises/chin_tuck.jpg` | image | 1:1 square |
-| 6 | `media/exercises/chin_tuck.mp4` | video | 9:16 portrait · 10s |
-| 7 | `media/exercises/heel_raises.jpg` | image | 3:4 portrait |
-| 8 | `media/exercises/heel_raises.mp4` | video | 9:16 portrait · 10s |
-| 9 | `media/exercises/hip_abduction.jpg` | image | 3:4 portrait |
-| 10 | `media/exercises/hip_abduction.mp4` | video | 9:16 portrait · 10s |
-| 11 | `media/exercises/hip_hinge.jpg` | image | 3:4 portrait |
-| 12 | `media/exercises/hip_hinge.mp4` | video | 9:16 portrait · 10s |
-| 13 | `media/exercises/safe_pickup.jpg` | image | 3:4 portrait |
-| 14 | `media/exercises/safe_pickup.mp4` | video | 9:16 portrait · 10s |
-| 15 | `media/exercises/scapular_squeeze.jpg` | image | 1:1 square |
-| 16 | `media/exercises/scapular_squeeze.mp4` | video | 9:16 portrait · 10s |
-| 17 | `media/exercises/seated_row_band.jpg` | image | 3:4 portrait |
-| 18 | `media/exercises/seated_row_band.mp4` | video | 9:16 portrait · 10s |
-| 19 | `media/exercises/single_leg_stand_chair.jpg` | image | 3:4 portrait |
-| 20 | `media/exercises/single_leg_stand_chair.mp4` | video | 9:16 portrait · 10s |
-| 21 | `media/exercises/sit_to_stand.jpg` | image | 3:4 portrait |
-| 22 | `media/exercises/sit_to_stand.mp4` | video | 9:16 portrait · 10s |
-| 23 | `media/exercises/sit_to_stand_hold.jpg` | image | 3:4 portrait |
-| 24 | `media/exercises/sit_to_stand_hold.mp4` | video | 9:16 portrait · 10s |
-| 25 | `media/exercises/standing_marching.jpg` | image | 3:4 portrait |
-| 26 | `media/exercises/standing_marching.mp4` | video | 9:16 portrait · 10s |
-| 27 | `media/exercises/step_ups.jpg` | image | 3:4 portrait |
-| 28 | `media/exercises/step_ups.mp4` | video | 9:16 portrait · 10s |
-| 29 | `media/exercises/tandem_stand.jpg` | image | 3:4 portrait |
-| 30 | `media/exercises/tandem_stand.mp4` | video | 9:16 portrait · 10s |
-| 31 | `media/exercises/tandem_walk.jpg` | image | 3:4 portrait |
-| 32 | `media/exercises/tandem_walk.mp4` | video | 9:16 portrait · 10s |
-| 33 | `media/exercises/wall_pushups.jpg` | image | 3:4 portrait |
-| 34 | `media/exercises/wall_pushups.mp4` | video | 9:16 portrait · 10s |
-| 35 | `media/exercises/weight_shifts.jpg` | image | 3:4 portrait |
-| 36 | `media/exercises/weight_shifts.mp4` | video | 9:16 portrait · 10s |
-| 37 | `media/selfcare/food_calcium.jpg` | image | 4:3 landscape |
-| 38 | `media/selfcare/food_vitamin_d.jpg` | image | 4:3 landscape |
-| 39 | `media/selfcare/med_bisphosphonate_weekly.jpg` | image | 4:3 landscape |
-| 40 | `media/selfcare/med_denosumab.jpg` | image | 4:3 landscape |
-| 41 | `media/selfcare/med_romosozumab.jpg` | image | 4:3 landscape |
-| 42 | `media/selfcare/med_teriparatide.jpg` | image | 4:3 landscape |
-| 43 | `media/selfcare/med_teriparatide.mp4` | video | 9:16 portrait · 10s |
-| 44 | `media/selfcare/med_zoledronate.jpg` | image | 4:3 landscape |
-| 45 | `media/selfcare/safety_bathroom.jpg` | image | 4:3 landscape |
-| 46 | `media/selfcare/safety_bedroom.jpg` | image | 4:3 landscape |
-| 47 | `media/selfcare/safety_kitchen.jpg` | image | 4:3 landscape |
-| 48 | `media/selfcare/safety_outdoors.jpg` | image | 4:3 landscape |
-| 49 | `media/selfcare/safety_stairs.jpg` | image | 3:4 portrait |
-| 50 | `media/selfcare/test_chair_stand.jpg` | image | 3:4 portrait |
-| 51 | `media/selfcare/test_chair_stand.mp4` | video | 9:16 portrait · 10s |
-| 52 | `media/selfcare/test_tug.jpg` | image | 4:3 landscape |
-| 53 | `media/selfcare/test_tug.mp4` | video | 9:16 portrait · 10s |
+Must be right: the two blocks stay the same outer size; nothing bleeds, melts or crumbles away.
 
----
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
 
-# The prompts
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_bone_loss.mp4`
+
+**Healthy bone and porous bone** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+Both blocks begin equally dense and healthy. From 2 to 8 seconds only the RIGHT block changes: its strands slowly get thinner, some separate, the gaps get larger. The LEFT block never changes. Hold still from 8 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the two blocks stay the same outer size; nothing bleeds, melts or crumbles away. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_spine_fracture.png`
+
+**A spine bone collapsing** · image · 16:9 landscape
+
+```
+Side view of the lower chest and upper lumbar part of a human spine, about six vertebrae with their discs, in correct anatomical proportion. The FRONT of one middle vertebra is squashed into a wedge while its back edge keeps its height, so the spine above it tips forward.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: only one vertebra changes; the number of vertebrae stays the same; the wedge is narrow at the FRONT, never at the back; no bone enters the spinal canal.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_spine_fracture.mp4`
+
+**A spine bone collapsing** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+The spine begins straight with every vertebra full height. From 2 to 7 seconds the FRONT edge of the one middle vertebra slowly loses height until it is wedge-shaped, and the spine above it tips forward a little. Hold still from 7 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: only one vertebra changes; the number of vertebrae stays the same; the wedge is narrow at the FRONT, never at the back; no bone enters the spinal canal. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_hip_fracture.png`
+
+**A hip fracture** · image · 16:9 landscape
+
+```
+Front view of the right side of a human pelvis and the upper thigh bone, correct anatomy: the ball in its socket, the narrow neck, the bony knob on the outer side, the shaft. One clean fracture line runs across the NARROW NECK just below the ball.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: the ball stays in its socket; the break is across the neck, not the shaft or the pelvis; no person falling, no blood.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_hip_fracture.mp4`
+
+**A hip fracture** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+The hip begins whole and still. At about 3 seconds one thin fracture line appears across the NARROW NECK of the thigh bone, and by 6 seconds the shaft side has shifted slightly upward and outward. The camera stays still. Hold from 6 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the ball stays in its socket; the break is across the neck, not the shaft or the pelvis; no person falling, no blood. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_dxa_scan.png`
+
+**Having a bone density scan** · image · 16:9 landscape
+
+```
+A picture in which the SAME WOMAN as in the attached woman reference picture lies flat on her back on a padded bone density scanner table, fully dressed, calm, her lower legs resting on a square foam block. The slim scanner arm is above her hips without touching her. A Thai technician in light blue scrubs sits at a desk nearby.
+
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin and fabric. White and pale blue clinic room.
+
+Must be right: an open table with an arm, NOT a tunnel as in CT or MRI; she stays dressed; no needles; no readable screen.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_dxa_scan.mp4`
+
+**Having a bone density scan** · video · 16:9 landscape · start from the approved picture
+
+```
+She lies still. The scanner arm glides slowly and steadily along above her, from her waist to her hips, and never touches her. Nothing else moves.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin and fabric. White and pale blue clinic room.
+
+Must be right for the whole clip: an open table with an arm, NOT a tunnel as in CT or MRI; she stays dressed; no needles; no readable screen. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_slow_breakdown.png`
+
+**Medicine that slows bone loss** · image · 16:9 landscape
+
+```
+Microscopic view of the surface of spongy bone. A large rounded bone-dissolving cell with several nuclei sits in a shallow pit it has made in the pale bone. Beside it, more cells of the same kind are lifted off the bone, pale and inactive, and the bone under them is smooth.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: the pit stops growing but does NOT fill in, because this medicine slows loss; the cell does not burst.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_slow_breakdown.mp4`
+
+**Medicine that slows bone loss** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+The large bone-dissolving cell begins working, and its shallow pit deepens slightly for the first 3 seconds. Tiny soft blue glowing particles then drift in and settle on the bone. The cell slows, pales and stops, and the pit stops growing. Hold from 8 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the pit stops growing but does NOT fill in, because this medicine slows loss; the cell does not burst. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_build_bone.png`
+
+**Medicine that builds bone** · image · 16:9 landscape
+
+```
+Microscopic view of the surface of spongy bone. A neat row of small plump bone-building cells sits side by side along a thin strand, and a fresh, slightly lighter layer of new bone lies directly under them, making that strand visibly thicker than its neighbour.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: the new layer grows on the existing strand; no new strands appear in empty space.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_build_bone.mp4`
+
+**Medicine that builds bone** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+A thin strand of bone carries a few small bone-building cells. Soft blue glowing particles drift in; from 3 to 8 seconds more cells line up side by side and a lighter layer of new bone slowly grows beneath them, so the strand becomes thicker. Hold from 8 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the new layer grows on the existing strand; no new strands appear in empty space. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_calcium_absorption.png`
+
+**Vitamin D and calcium** · image · 16:9 landscape
+
+```
+Cutaway view of the wall of the small intestine with its finger-like folds, a small blood vessel running inside the folds. White calcium particles in the intestine pass through the wall into the blood vessel, helped by warm golden vitamin D particles at the wall.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: the calcium moves one way only, from the intestine into the blood; the intestine wall stays whole.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_calcium_absorption.mp4`
+
+**Vitamin D and calcium** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+White calcium particles float in the intestine and few of them pass. From 2 seconds warm golden vitamin D particles arrive in the wall, and then many white particles pass steadily through the wall into the blood vessel and are carried away along it.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the calcium moves one way only, from the intestine into the blood; the intestine wall stays whole. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+### `anat_muscle_support.png`
+
+**Muscles that protect the hip** · image · 16:9 landscape
+
+```
+A picture in which the SAME WOMAN as in the attached woman reference picture stands upright in side view beside a chair, one hand on its back. Over her hip and thigh, as if seen through the clothes, the large buttock muscle, the front thigh muscle and the thigh bone and hip joint inside them are shown in correct position.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right: the muscles are attached where real ones are; the bones stay inside the leg; one woman, two legs.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+Aspect ratio 16:9 landscape.
+```
+
+### `anat_muscle_support.mp4`
+
+**Muscles that protect the hip** · video · 16:9 landscape · start from the approved picture as the LAST frame
+
+```
+She rises slowly from the chair to standing, one hand on its back. As she rises, the buttock and front thigh muscles seen through her clothes tighten and glow gently, holding the hip and thigh bone. She stands tall and still from 7 seconds.
+
+Camera completely still. One continuous shot, no cuts. Slow, even speed. Silent.
+
+Style: photorealistic medical visualisation, the look of a high-end anatomy film. Ivory bone with real surface texture, muted natural tissue colours, soft studio light, plain very light blue-grey background #eaf1fb. Calm and clean, not frightening.
+
+Must be right for the whole clip: the muscles are attached where real ones are; the bones stay inside the leg; one woman, two legs. Shapes must not morph or change number.
+
+Do not include: text, letters, numbers, labels, arrows, watermarks, logos, blood, gore or surgical tools.
+
+16:9 landscape.
+```
+
+# Icons, exercises and self-care
 
 ## 1. `icon-192.png`
 
@@ -144,9 +401,9 @@ Square 1:1, exported at 512 by 512 pixels.
 **Backward walking** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands close beside and slightly behind her, one hand hovering near her back ready to steady her without touching.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands close beside and slightly behind her, one hand hovering near her back ready to steady her without touching.
 
 Scene: a completely clear, empty home hallway with a plain wall alongside. Nothing on the floor at all.
 
@@ -154,7 +411,7 @@ Pose - this is the key teaching point: she is walking BACKWARDS with short, care
 
 Camera: side view of the hallway, both figures full body in frame, the emptiness of the floor behind her clearly visible.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background - hallway, wall and floor only.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background - hallway, wall and floor only.
 
 Must be clearly visible: the backward direction of travel, the toe-first foot contact, the short step length, the completely clear floor, and the companion standing ready nearby.
 
@@ -168,9 +425,9 @@ Aspect ratio 3:4 portrait.
 **Backward walking** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, in a completely empty home hallway with a plain wall alongside. A younger adult family member stands close beside and slightly behind her throughout, one hand hovering near her back, ready to steady her without touching. The floor behind her is entirely clear.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, in a completely empty home hallway with a plain wall alongside. A younger adult family member stands close beside and slightly behind her throughout, one hand hovering near her back, ready to steady her without touching. The floor behind her is entirely clear.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view of the hallway, both figures full body in frame, with the empty floor behind her clearly visible. No pan, no zoom, no dolly, no tracking, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -193,9 +450,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Chin tuck** · image · 1:1 square
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt. Head, neck, shoulders and upper chest only.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt. Head, neck, shoulders and upper chest only.
 
 Scene: plain very light blue-grey background, no room detail.
 
@@ -203,7 +460,7 @@ Pose - this is the key teaching point: he sits tall and draws his CHIN STRAIGHT 
 
 Camera: strict side profile of head, neck and shoulders, filling most of the frame, chosen specifically so the backward chin movement and the level eye line are both obvious.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents.
 
 Must be clearly visible: the chin drawn horizontally back creating a soft double chin, the eyes level and facing forward, the long tall neck, and relaxed shoulders.
 
@@ -217,9 +474,9 @@ Aspect ratio 1:1 square.
 **Chin tuck** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt. Head, neck, shoulders and upper chest only, sitting tall against a plain background.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt. Head, neck, shoulders and upper chest only, sitting tall against a plain background.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. STRICT SIDE PROFILE of head, neck and shoulders, filling most of the frame — this angle is chosen so the backward travel of the chin and the level eye line are both unmistakable. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -246,9 +503,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Heel raises** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair on a plain floor in a simple home room.
 
@@ -256,7 +513,7 @@ Pose - this is the key teaching point: she stands behind the chair holding its b
 
 Camera: side view from her left, full body in frame, angled so the gap between her raised heels and the floor is unmistakable.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: both heels lifted high and clear of the floor, both hands on the chair, and the tall straight body line.
 
@@ -270,9 +527,9 @@ Aspect ratio 3:4 portrait.
 **Heel raises** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing behind a sturdy wooden dining chair in a plain home room, holding the chair back with both hands.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing behind a sturdy wooden dining chair in a plain home room, holding the chair back with both hands.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view from her left, full body in frame, angled so the gap between her heels and the floor is unmistakable. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -302,9 +559,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Standing hip abduction** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair on a plain floor in a simple home room.
 
@@ -312,7 +569,7 @@ Pose - this is the key teaching point: she stands tall holding the chair back wi
 
 Camera: straight-on front view at chest height, full body in frame with both feet visible.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: the toes pointing forward on the lifted leg, the straight knee, and the upright torso with no sideways lean.
 
@@ -326,9 +583,9 @@ Aspect ratio 3:4 portrait.
 **Standing hip abduction** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing tall beside a sturdy wooden dining chair in a plain home room, one hand resting on the chair back.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing tall beside a sturdy wooden dining chair in a plain home room, one hand resting on the chair back.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Straight-on front view at chest height, full body and both feet in frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -358,9 +615,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Hip hinge** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: plain floor in a simple home room, plain background wall.
 
@@ -368,7 +625,7 @@ Pose - this is the single most important detail in the whole set: she is bending
 
 Camera: strict side profile at hip height, full body in frame, chosen specifically so the dead-straight spine is the most obvious thing in the picture.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background of floor and plain wall only.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background of floor and plain wall only.
 
 Must be clearly visible: the ruler-straight flat back, the hips pushed backwards behind the heels, and the softly bent knees.
 
@@ -382,9 +639,9 @@ Aspect ratio 3:4 portrait.
 **Hip hinge** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing on a plain floor against a plain wall, feet hip-width apart.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing on a plain floor against a plain wall, feet hip-width apart.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. STRICT SIDE PROFILE at hip height, full body in frame — this angle is chosen precisely so the straightness of her spine is the most obvious thing in every frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -413,9 +670,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Picking things up safely** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: a simple home room, plain floor, with a small light object - a folded cloth - on the floor beside a sturdy chair.
 
@@ -423,7 +680,7 @@ Pose - this is the key teaching point: she is picking the object up the SAFE way
 
 Camera: side view at low height, full body in frame, chosen so the straight back and the supporting hand on the thigh are both obvious.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background of floor, chair and plain wall only.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background of floor, chair and plain wall only.
 
 Must be clearly visible: kneeling on one knee, the completely straight back, the supporting hand on the thigh, and the object close to her body.
 
@@ -437,9 +694,9 @@ Aspect ratio 3:4 portrait.
 **Picking things up safely** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, in a plain home room. A small light object — a folded cloth — lies on the floor beside a sturdy chair.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, in a plain home room. A small light object — a folded cloth — lies on the floor beside a sturdy chair.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view at low height, full body in frame, chosen so the straightness of her back and the supporting hand on her thigh are both clear throughout. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -465,9 +722,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Shoulder blade squeeze** · image · 1:1 square
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a fitted long-sleeved pale blue top through which the shape of the shoulder blades can be read. Upper body from the head to the mid-back.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a fitted long-sleeved pale blue top through which the shape of the shoulder blades can be read. Upper body from the head to the mid-back.
 
 Scene: plain very light blue-grey background, no room detail.
 
@@ -475,7 +732,7 @@ Pose - this is the key teaching point: seen FROM BEHIND, she sits or stands tall
 
 Camera: view from directly behind, upper body filling the frame, chosen specifically so the two shoulder blades drawing together is clearly readable.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents.
 
 Must be clearly visible: the shoulder blades drawn together towards the spine, the shoulders held DOWN and not shrugged, and the long relaxed neck.
 
@@ -489,9 +746,9 @@ Aspect ratio 1:1 square.
 **Shoulder blade squeeze** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, in a fitted pale blue long-sleeved top through which the shape of the shoulder blades can be read. Upper body from head to mid-back, sitting tall.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, in a fitted pale blue long-sleeved top through which the shape of the shoulder blades can be read. Upper body from head to mid-back, sitting tall.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. View from DIRECTLY BEHIND her, upper body filling the frame — this angle is chosen so the two shoulder blades drawing together is clearly readable. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -518,9 +775,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Seated band row** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair without armrests on a plain floor. A light green elastic resistance band runs forward from his hands and is anchored to a fixed point on the wall in front of him at CHEST HEIGHT.
 
@@ -528,7 +785,7 @@ Pose - this is the key teaching point: he sits TALL on the chair, feet flat on t
 
 Camera: side view at chest height, full body in frame, with the band's anchor point on the wall visible at chest height.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background of chair, wall and floor only.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background of chair, wall and floor only.
 
 Must be clearly visible: the band anchored at chest height, the elbows drawn back close to the body, the vertical upright torso, and the shoulders down.
 
@@ -542,9 +799,9 @@ Aspect ratio 3:4 portrait.
 **Seated band row** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, sitting tall on a sturdy wooden dining chair without armrests, feet flat on the floor. A light green elastic resistance band runs forward from his hands to a fixed anchor point on the wall in front of him at CHEST HEIGHT.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, sitting tall on a sturdy wooden dining chair without armrests, feet flat on the floor. A light green elastic resistance band runs forward from his hands to a fixed anchor point on the wall in front of him at CHEST HEIGHT.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view at chest height, full body in frame, with the band's anchor point on the wall visible. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -573,9 +830,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Single-leg stance** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair, on a plain floor in a simple home room.
 
@@ -583,7 +840,7 @@ Pose - this is the key teaching point: he stands BESIDE the chair, balancing on 
 
 Camera: three-quarter front view, full body in frame, with the chair clearly within his arm's reach.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: the fingertips-only light touch on the chair, the foot lifted just off the floor, and the chair positioned within easy reach.
 
@@ -597,9 +854,9 @@ Aspect ratio 3:4 portrait.
 **Single-leg stance** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, standing beside a sturdy wooden dining chair in a plain home room.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, standing beside a sturdy wooden dining chair in a plain home room.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Three-quarter front view, full body in frame, with the chair clearly within his arm's reach. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -625,9 +882,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Sit-to-stand (no hands)** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair on a plain floor in a simple home room.
 
@@ -635,7 +892,7 @@ Pose - this is the key teaching point: he is halfway through standing up from th
 
 Camera: side view from his left at seated eye level, full body in frame including both feet.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: the folded arms, the straight back, the forward lean from the hips, and both feet flat on the floor.
 
@@ -649,9 +906,9 @@ Aspect ratio 3:4 portrait.
 **Sit-to-stand (no hands)** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair in a plain home room.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair in a plain home room.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view from his left at seated eye level, full body and both feet in frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -679,9 +936,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Sit-to-stand with support** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: a sturdy wooden dining chair with armrests, placed on a plain floor in a simple home room.
 
@@ -693,7 +950,7 @@ She started from the FRONT edge of the seat, feet flat and hip-width apart, tors
 
 Camera: three-quarter front view from her left, at seated eye level, full body in frame including both feet, angled so the position of the feet under the knees is unmistakable.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: both hands on the armrests, the forward lean, the straight back, and both feet flat on the floor.
 
@@ -707,9 +964,9 @@ Aspect ratio 3:4 portrait.
 **Sit-to-stand with support** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair with armrests in a plain home room.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair with armrests in a plain home room.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Three-quarter front view from her left, at seated eye level, full body and both feet in frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -737,9 +994,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Standing marching** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: an ordinary low wooden dining chair, seen from behind, on a plain floor in a simple home room. The chair is SMALL in the frame and its back reaches only to his waist - it must not tower in front of him or hide his body.
 
@@ -749,7 +1006,7 @@ THE RAISED KNEE MUST BE FULLY VISIBLE AND UNOBSTRUCTED. The whole point of the p
 
 Camera: three-quarter view from his front-left, full body in frame including both feet, positioned so the raised thigh and knee read clearly against the plain background rather than against the chair.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: both hands on the chair back, the raised knee, and the upright posture.
 
@@ -763,9 +1020,9 @@ Aspect ratio 3:4 portrait.
 **Standing marching** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, standing behind a low wooden dining chair in a plain home room. The chair is small in frame, its back only at his waist, and never crosses in front of his raised leg.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, standing behind a low wooden dining chair in a plain home room. The chair is small in frame, its back only at his waist, and never crosses in front of his raised leg.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Three-quarter view from his front-left, full body and both feet in frame, positioned so the raised knee reads clearly against the plain background. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -796,9 +1053,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Step-ups** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: the BOTTOM step of an indoor home staircase with a solid handrail running up the wall alongside it.
 
@@ -806,7 +1063,7 @@ Pose - this is the key teaching point: he is stepping up onto the FIRST step onl
 
 Camera: side view, full body in frame, with the handrail and the bottom step both clearly visible and the rest of the staircase rising behind him.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the stairs, handrail and wall.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the stairs, handrail and wall.
 
 Must be clearly visible: the hand gripping the handrail, that he is on the bottom step only, and his upright posture.
 
@@ -820,9 +1077,9 @@ Aspect ratio 3:4 portrait.
 **Step-ups** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, at the BOTTOM step of an indoor home staircase with a solid handrail running up the wall alongside it.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, at the BOTTOM step of an indoor home staircase with a solid handrail running up the wall alongside it.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side view, full body in frame, with the handrail and the bottom step both clearly visible. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -850,9 +1107,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Heel-to-toe stand** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes.
 
 Scene: a plain interior wall in a simple home room, plain floor.
 
@@ -860,7 +1117,7 @@ Pose - this is the key teaching point: she stands SIDE-ON to the wall with her n
 
 Camera: front three-quarter view, full body in frame, angled so the heel-to-toe foot placement is unmistakably clear on the floor.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the wall and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the wall and floor.
 
 Must be clearly visible: the two feet in a single straight heel-to-toe line, the fingertips near the wall, and the arms held slightly out.
 
@@ -874,9 +1131,9 @@ Aspect ratio 3:4 portrait.
 **Heel-to-toe stand** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing side-on to a plain interior wall in a simple home room.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, standing side-on to a plain interior wall in a simple home room.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Front three-quarter view, full body in frame, angled so the heel-to-toe foot placement on the floor is unmistakable throughout. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -899,9 +1156,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Heel-to-toe walking** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: a clear stretch of floor in a simple home hallway, with a plain wall close by on his right within arm's reach.
 
@@ -909,7 +1166,7 @@ Pose - this is the key teaching point: he is mid-stride walking heel-to-toe in a
 
 Camera: front three-quarter view from slightly ahead of him, full body in frame, showing both the foot placement and his forward gaze.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background - hallway, wall and floor only, completely clear of obstacles.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background - hallway, wall and floor only, completely clear of obstacles.
 
 Must be clearly visible: the heel landing just in front of the opposite toes, the eyes looking ahead rather than down, and the wall close enough to touch if needed.
 
@@ -923,9 +1180,9 @@ Aspect ratio 3:4 portrait.
 **Heel-to-toe walking** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, in a clear home hallway with a plain wall close by on his right, within arm's reach. The floor is completely clear of rugs, cables and furniture.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, in a clear home hallway with a plain wall close by on his right, within arm's reach. The floor is completely clear of rugs, cables and furniture.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds, positioned slightly ahead of him in three-quarter front view, framing his whole body — he walks gently towards the camera, which never moves to follow him. No pan, no zoom, no dolly, no tracking, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -948,9 +1205,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Wall push-ups** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes.
 
 Scene: a plain interior wall in a simple home room, plain floor.
 
@@ -958,7 +1215,7 @@ Pose - this is the key teaching point: he faces the wall about an arm's length a
 
 Camera: strict side view at chest height, full body in frame, chosen specifically so the straight head-to-heel body line is obvious.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the wall and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the wall and floor.
 
 Must be clearly visible: the straight line from head to heels, the hands flat on the wall at shoulder height, the bent elbows, and the heels down.
 
@@ -972,9 +1229,9 @@ Aspect ratio 3:4 portrait.
 **Wall push-ups** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes, facing a plain interior wall about an arm’s length away in a simple home room, palms flat on the wall at shoulder height and shoulder-width apart.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes, facing a plain interior wall about an arm’s length away in a simple home room, palms flat on the wall at shoulder height and shoulder-width apart.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. STRICT SIDE VIEW at chest height, full body in frame — this angle is chosen so the straight head-to-heel body line is obvious in every frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -1004,9 +1261,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Side-to-side weight shifts** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. SEEN FROM BEHIND - the back of her head and back of her body face the viewer.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. SEEN FROM BEHIND - the back of her head and back of her body face the viewer.
 
 Scene: a sturdy wooden dining chair, on a plain floor in a simple home room.
 
@@ -1020,7 +1277,7 @@ Her shoulders stay level and her torso stays upright - the movement comes from t
 
 Camera: straight-on view from directly BEHIND her at chest height, full body in frame with both feet clearly visible, chosen so the sideways hip shift and the lifted right heel are both obvious.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background containing only the chair and floor.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background containing only the chair and floor.
 
 Must be clearly visible: the pelvis shifted sideways off centre, the loaded straight left leg, the lifted right heel with only the toe down, both hands on the chair back, and the level shoulders.
 
@@ -1034,9 +1291,9 @@ Aspect ratio 3:4 portrait.
 **Side-to-side weight shifts** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes. SEEN FROM BEHIND, standing behind a sturdy wooden dining chair in a plain home room, holding the chair back with both hands, feet a clear shoulder-width apart.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes. SEEN FROM BEHIND, standing behind a sturdy wooden dining chair in a plain home room, holding the chair back with both hands, feet a clear shoulder-width apart.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Straight-on view from directly behind her at chest height, full body and both feet in frame. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -1064,7 +1321,7 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Calcium-rich foods** · image · 4:3 landscape
 
 ```
-Clean medical illustration of food for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic photograph of food for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: no people - an appetising flat-lay arrangement of calcium-rich foods familiar in Thailand, laid out on a plain light surface.
 
@@ -1072,7 +1329,7 @@ Scene: an attractive, clearly separated arrangement showing: a glass of milk and
 
 Camera: top-down flat-lay view, everything evenly lit and in focus.
 
-Style: flat vector-style illustration with soft cel shading and clean confident outlines, appetising and fresh. Warm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb, with the foods in their own natural colours.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric, appetising and fresh. Warm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents, with the foods in their own natural colours.
 
 Must be clearly visible: each food item separate and individually recognisable, especially the tofu, the small dried fish and the dark leafy greens.
 
@@ -1086,15 +1343,15 @@ Aspect ratio 4:3 landscape.
 **Vitamin D sources** · image · 4:3 landscape
 
 ```
-Clean medical illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: a split scene showing the two ways of getting vitamin D - no clutter, both halves equally weighted.
 
-Scene: on one side, a Thai woman in her mid-70s sitting comfortably outdoors on a garden bench in gentle EARLY MORNING SUNLIGHT, forearms and lower legs uncovered, wearing a sun hat, relaxed and enjoying the warmth. On the other side, a flat-lay of vitamin D rich foods: oily fish such as mackerel and salmon, egg yolks, and mushrooms - each item separate and clearly recognisable.
+Scene: on one side, the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob sitting comfortably outdoors on a garden bench in gentle EARLY MORNING SUNLIGHT, forearms and lower legs uncovered, wearing a sun hat, relaxed and enjoying the warmth. On the other side, a flat-lay of vitamin D rich foods: oily fish such as mackerel and salmon, egg yolks, and mushrooms - each item separate and clearly recognisable.
 
 Camera: a single balanced composition holding both halves, evenly lit.
 
-Style: flat vector-style illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb, with the foods and sunlight in their own natural colours.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents, with the foods and sunlight in their own natural colours.
 
 Must be clearly visible: the gentle low morning sun, the uncovered forearms and lower legs, the sun hat, and each food item individually recognisable.
 
@@ -1103,14 +1360,14 @@ Do not include, under any circumstances: ARROWS or motion lines of any kind, and
 Aspect ratio 4:3 landscape.
 ```
 
-## 39. `media/selfcare/med_bisphosphonate_weekly.jpg`
+## 39. `media/selfcare/med_oral_bisphosphonate.jpg`
 
 **Weekly tablet** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, in comfortable home clothing, sitting UPRIGHT on a dining chair at a table in the early morning - soft daylight through a window behind her.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, in comfortable home clothing, sitting UPRIGHT on a dining chair at a table in the early morning - soft daylight through a window behind her.
 
 Scene: a simple table holding ONE TALL GLASS OF PLAIN CLEAR WATER, filled to the top, and a single small white tablet in her other hand. A simple round wall clock in the background shows an early morning time.
 
@@ -1118,7 +1375,7 @@ Pose - this is the key teaching point: she has just taken the tablet and sits wi
 
 Camera: front three-quarter view from across the table, upper body and tabletop in frame.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: the single tablet, the full glass of plain clear water, her upright seated posture, and the morning light.
 
@@ -1132,9 +1389,9 @@ Aspect ratio 4:3 landscape.
 **6-monthly injection at hospital** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, sitting calmly and relaxed in a clinic chair with her sleeve rolled up. A Thai nurse in light blue scrubs stands beside her.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, sitting calmly and relaxed in a clinic chair with her sleeve rolled up. A Thai nurse in light blue scrubs stands beside her.
 
 Scene: a clean, friendly, uncluttered hospital outpatient room.
 
@@ -1142,7 +1399,7 @@ Pose - this is the key teaching point: the nurse is giving a small SUBCUTANEOUS 
 
 Camera: three-quarter view of both figures from the waist up, close enough to see the injection site clearly.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: the small syringe held at a shallow angle against the upper arm, the nurse's blue scrubs, and the patient's calm, relaxed expression.
 
@@ -1156,9 +1413,9 @@ Aspect ratio 4:3 landscape.
 **Monthly injection at hospital** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, sitting calmly in a clinic chair. A Thai nurse in light blue scrubs stands beside her holding TWO small pre-filled syringes, indicating that this monthly dose is given as two injections at the same visit.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, sitting calmly in a clinic chair. A Thai nurse in light blue scrubs stands beside her holding TWO small pre-filled syringes, indicating that this monthly dose is given as two injections at the same visit.
 
 Scene: a clean, friendly, uncluttered hospital outpatient room.
 
@@ -1166,7 +1423,7 @@ Pose - this is the key teaching point: the nurse is giving a shallow SUBCUTANEOU
 
 Camera: three-quarter view of both figures from the waist up, positioned so both syringes are clearly visible.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: TWO small syringes, the shallow injection angle, and the patient's calm relaxed expression.
 
@@ -1180,9 +1437,9 @@ Aspect ratio 4:3 landscape.
 **Daily self-injection at home** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, in comfortable home clothing, SITTING DOWN on a chair at home - seated, not standing, in case she feels light-headed.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, in comfortable home clothing, SITTING DOWN on a chair at home - seated, not standing, in case she feels light-headed.
 
 Scene: a simple, calm home room. On the table beside her: a small pen-shaped injector device, and in the background a domestic refrigerator, indicating where the pen is kept between doses.
 
@@ -1190,7 +1447,7 @@ Pose - this is the key teaching point: she is calmly injecting herself with the 
 
 Camera: three-quarter front view from the waist up, close enough that the pen and the injection site are clearly readable.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: the pen injector held against the abdomen at a shallow angle, that she is seated, and the fridge in the background.
 
@@ -1204,9 +1461,9 @@ Aspect ratio 4:3 landscape.
 **Daily teriparatide self-injection** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, SITTING DOWN on a chair at home — seated, not standing, in case she feels light-headed. A small pen-shaped injector device is on the table beside her, with a domestic refrigerator visible in the background.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, SITTING DOWN on a chair at home — seated, not standing, in case she feels light-headed. A small pen-shaped injector device is on the table beside her, with a domestic refrigerator visible in the background.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Three-quarter front view from the waist up, close enough that the pen and the injection site are clearly readable. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -1232,9 +1489,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Yearly infusion at hospital** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, sitting comfortably and relaxed in a reclining infusion chair, one arm resting on the armrest. A Thai nurse in light blue scrubs checks the drip beside him.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, sitting comfortably and relaxed in a reclining infusion chair, one arm resting on the armrest. A Thai nurse in light blue scrubs checks the drip beside him.
 
 Scene: a calm, clean hospital day-treatment room. An intravenous drip bag hangs on a stand, its line running down to a small dressing on the back of the patient's hand. A glass of water sits on a side table within his reach.
 
@@ -1242,7 +1499,7 @@ Pose - this is the key teaching point: this is a slow, comfortable, once-a-year 
 
 Camera: three-quarter wide view showing the patient, the drip stand and the water glass together.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: the drip bag and line, the comfortable reclining chair, the glass of water within reach, and the relaxed unworried patient.
 
@@ -1256,7 +1513,7 @@ Aspect ratio 4:3 landscape.
 **A safe bathroom** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: no people - an empty room, shown as a "this is what good looks like" example.
 
@@ -1264,7 +1521,7 @@ Scene: a simple Thai bathroom set up safely for an older person. It must clearly
 
 Camera: wide room view from the doorway showing the toilet, the shower area and both grab rails together.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered interior.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered interior.
 
 Must be clearly visible: both wall-mounted grab rails, the non-slip mat, the shower stool, and the bright even lighting.
 
@@ -1278,7 +1535,7 @@ Aspect ratio 4:3 landscape.
 **A safe bedroom** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: no people - an empty room, shown as a "this is what good looks like" example.
 
@@ -1286,7 +1543,7 @@ Scene: a simple, tidy Thai bedroom set up safely for an older person. It must cl
 
 Camera: wide room view from the doorway, showing the bed, the bedside table and the clear floor path together.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered interior.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered interior.
 
 Must be clearly visible: the lit bedside lamp within reach, the completely clear floor path, and the slippers beside the bed.
 
@@ -1300,7 +1557,7 @@ Aspect ratio 4:3 landscape.
 **A safe kitchen** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: no people - an empty kitchen, shown as a "this is what good looks like" example.
 
@@ -1308,7 +1565,7 @@ Scene: a simple Thai kitchen set up safely for an older person. It must clearly 
 
 Camera: wide room view showing the worktop, the accessible shelves and the clear floor together.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered interior.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered interior.
 
 Must be clearly visible: the everyday items stored within easy reach at waist-to-shoulder height, the high shelves left empty, the dry clear floor, and the sturdy seat.
 
@@ -1322,9 +1579,9 @@ Aspect ratio 4:3 landscape.
 **Safe outdoors** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, walking confidently and comfortably.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, walking confidently and comfortably.
 
 Scene: the entrance path of a Thai home in bright daylight. It must clearly show: a smooth, even, dry path with no broken or uneven paving; a sturdy HANDRAIL beside the entrance steps; good daylight with no deep shadows; and the path completely clear of hoses, pots, tools and leaf litter.
 
@@ -1332,7 +1589,7 @@ Pose - this is the key teaching point: she wears well-fitting CLOSED-HEEL SHOES 
 
 Camera: three-quarter view showing her full body, her shoes, the even path and the handrail together.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered outdoor scene.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered outdoor scene.
 
 Must be clearly visible: the closed-heel flat non-slip shoes, the handrail at the steps, the even unbroken dry path, and the clear ground.
 
@@ -1346,7 +1603,7 @@ Aspect ratio 4:3 landscape.
 **Safe stairs** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
 Subject: no people - empty stairs, shown as a "this is what good looks like" example.
 
@@ -1354,7 +1611,7 @@ Scene: an indoor home staircase set up safely for an older person. It must clear
 
 Camera: view from the bottom of the staircase looking up, showing the full run of the handrail, the step edges and the light switch.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and inviting - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered interior.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and inviting, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered interior.
 
 Must be clearly visible: the full-length handrail, the contrasting edge marking on every step, the bright lighting, and the completely clear steps.
 
@@ -1368,9 +1625,9 @@ Aspect ratio 3:4 portrait.
 **30-second chair stand test** · image · 3:4 portrait
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai woman in her mid-70s, short grey hair, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands nearby holding a phone, timing her.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, wearing a comfortable long-sleeved pale blue top, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands nearby holding a phone, timing her.
 
 Scene: a sturdy wooden dining chair WITHOUT armrests, positioned with its BACK FIRMLY AGAINST A WALL so it cannot slide. Plain floor in a simple home room.
 
@@ -1378,7 +1635,7 @@ Pose - this is the key teaching point: she is halfway through standing up from t
 
 Camera: side three-quarter view, both figures full body in frame, with the chair pressed against the wall clearly visible.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background of chair, wall and floor only.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background of chair, wall and floor only.
 
 Must be clearly visible: the chair back against the wall, the folded arms, the straight back, and the companion standing ready nearby with a timer.
 
@@ -1392,9 +1649,9 @@ Aspect ratio 3:4 portrait.
 **30-second chair stand test** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional exercise clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai woman in her mid-70s, pale blue long-sleeved top, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair WITHOUT armrests whose back is pressed FIRMLY AGAINST A WALL so it cannot slide. A younger adult family member stands within arm’s reach holding a phone, timing her and watching.
+Subject: the SAME WOMAN as in the attached woman reference picture: a Thai woman in her mid-70s, grey hair in a chin-length bob, pale blue long-sleeved top, dark trousers, flat non-slip shoes, on a sturdy wooden dining chair WITHOUT armrests whose back is pressed FIRMLY AGAINST A WALL so it cannot slide. A younger adult family member stands within arm’s reach holding a phone, timing her and watching.
 
 CAMERA: completely locked off and motionless for the whole 10 seconds. Side three-quarter view, both figures full body in frame, with the chair against the wall clearly visible. No pan, no zoom, no dolly, no orbit, no handheld drift. One continuous shot, no cuts.
 
@@ -1425,9 +1682,9 @@ Do not include: arrows, motion lines, text, letters, numbers, captions, labels, 
 **Timed Up and Go test** · image · 4:3 landscape
 
 ```
-Clean medical instructional illustration for an osteoporosis self-care app used by Thai adults aged 65-85.
+Photorealistic instructional photograph for an osteoporosis self-care app used by Thai adults aged 65-85.
 
-Subject: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands to one side holding a phone, timing him.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, wearing a comfortable short-sleeved pale blue polo shirt, loose dark trousers and flat non-slip shoes. A second figure - a younger adult family member - stands to one side holding a phone, timing him.
 
 Scene: a simple home room showing the whole test course at once: a sturdy chair with its back against a wall, a clear straight walking path of about three metres leading away from it, and a small floor marker cone at the far end to turn around.
 
@@ -1435,7 +1692,7 @@ Pose - this is the key teaching point: he has stood up from the chair and is wal
 
 Camera: wide side view of the whole course, showing the chair, the clear three-metre path, the turning marker and both figures.
 
-Style: flat vector-style medical illustration with soft cel shading and clean confident outlines. Warm, calm and reassuring - an encouraging patient handout, not a clinical diagram. Muted palette built on medium blue #1c5cab with a very light blue-grey background #eaf1fb. Simple uncluttered background.
+Style: photorealistic photograph, 50 mm lens, soft natural daylight, natural skin texture and fabric. Warm, calm and reassuring, like a photograph in a good hospital handbook. White and pale blue room with medium blue #1c5cab accents. Simple uncluttered background.
 
 Must be clearly visible: the chair against the wall at one end, the turning marker at the other, the completely clear walking path between them, and the companion timing nearby.
 
@@ -1449,9 +1706,9 @@ Aspect ratio 4:3 landscape.
 **Timed Up and Go test** · video · 9:16 portrait · 10s
 
 ```
-A 10-second instructional clip for an osteoporosis app used by Thai adults aged 65-85. Clean flat vector-style medical illustration with soft cel shading, muted blue palette on a light blue-grey background, matching the still image exactly.
+A 10-second instructional clip for an osteoporosis app used by Thai adults aged 65-85. Photorealistic, filmed on a 50 mm lens in soft daylight, natural skin and fabric, white and pale blue room, matching the still image exactly.
 
-Subject: a Thai man in his early 70s, pale blue polo shirt, dark trousers, flat non-slip shoes. A younger adult family member stands to one side holding a phone, timing him.
+Subject: the SAME MAN as in the attached man reference picture: a Thai man in his early 70s, short grey hair, pale blue polo shirt, dark trousers, flat non-slip shoes. A younger adult family member stands to one side holding a phone, timing him.
 
 Scene: a simple home room laid out as the whole test course — a sturdy chair with its back against a wall, a clear straight walking path of about three metres, and a small floor marker cone at the far end. The path is completely free of rugs, cables and furniture.
 
