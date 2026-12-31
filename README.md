@@ -402,10 +402,11 @@ across, and for how long it is kept.
 6. **Icons are PNG-free** — the app ships an SVG icon. Add real
    192×192 and 512×512 PNGs before a production deploy for the best
    home-screen result on older iOS.
-7. **Media** — all 17 exercises have a picture and 8 have a clip; the
-   Medicine, Food, Safety and Track tabs carry 14 self-care pictures and
-   7 drug photos. Eight anatomy places are ready and stay
-   empty until their files are made; see `media/all-media-prompts.md`.
+7. **Media** — all 17 exercises have a picture and 10 have a 10-second clip;
+   the other 7 stay as pictures because the clips made for them did not
+   show the movement correctly. All 8 anatomy topics have a picture and a
+   clip. The Medicine, Food, Safety and Track tabs carry 14 self-care
+   pictures and 7 drug photos; see `media/all-media-prompts.md`.
 8. **Your name in the footer** is set in `app-core.js` → `DOCTOR`:
    รศ.นพ.สรวุฒิ ธรรมยงค์กิจ / Assoc. Prof. Sorawut Thamyongkit, M.D.,
    matching easybone.org. The build plan listed

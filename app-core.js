@@ -1253,22 +1253,22 @@
    */
   var MEDIA_MANIFEST = {
     backward_walk: { type: 'image', src: 'media/exercises/backward_walk.jpg', w: 1050, h: 1400 },
-    chin_tuck: { type: 'video', src: 'media/exercises/chin_tuck.mp4', poster: 'media/exercises/chin_tuck.jpg', w: 1254, h: 1254, clipW: 960, clipH: 1706 },
-    heel_raises: { type: 'image', src: 'media/exercises/heel_raises.jpg', w: 1050, h: 1400 },
+    chin_tuck: { type: 'image', src: 'media/exercises/chin_tuck.jpg', w: 1200, h: 1200 },
+    heel_raises: { type: 'video', src: 'media/exercises/heel_raises.mp4', poster: 'media/exercises/heel_raises.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
     hip_abduction: { type: 'image', src: 'media/exercises/hip_abduction.jpg', w: 1050, h: 1400 },
-    hip_hinge: { type: 'video', src: 'media/exercises/hip_hinge.mp4', poster: 'media/exercises/hip_hinge.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
-    safe_pickup: { type: 'video', src: 'media/exercises/safe_pickup.mp4', poster: 'media/exercises/safe_pickup.jpg', w: 1050, h: 1400, clipW: 960, clipH: 1706 },
-    scapular_squeeze: { type: 'video', src: 'media/exercises/scapular_squeeze.mp4', poster: 'media/exercises/scapular_squeeze.jpg', w: 1254, h: 1254, clipW: 960, clipH: 1706 },
-    seated_row_band: { type: 'video', src: 'media/exercises/seated_row_band.mp4', poster: 'media/exercises/seated_row_band.jpg', w: 1050, h: 1400, clipW: 960, clipH: 1706 },
-    single_leg_stand_chair: { type: 'video', src: 'media/exercises/single_leg_stand_chair.mp4', poster: 'media/exercises/single_leg_stand_chair.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
-    sit_to_stand: { type: 'image', src: 'media/exercises/sit_to_stand.jpg', w: 1050, h: 1400 },
-    sit_to_stand_hold: { type: 'video', src: 'media/exercises/sit_to_stand_hold.mp4', poster: 'media/exercises/sit_to_stand_hold.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 },
+    hip_hinge: { type: 'video', src: 'media/exercises/hip_hinge.mp4', poster: 'media/exercises/hip_hinge.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    safe_pickup: { type: 'video', src: 'media/exercises/safe_pickup.mp4', poster: 'media/exercises/safe_pickup.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    scapular_squeeze: { type: 'image', src: 'media/exercises/scapular_squeeze.jpg', w: 1200, h: 1200 },
+    seated_row_band: { type: 'video', src: 'media/exercises/seated_row_band.mp4', poster: 'media/exercises/seated_row_band.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    single_leg_stand_chair: { type: 'video', src: 'media/exercises/single_leg_stand_chair.mp4', poster: 'media/exercises/single_leg_stand_chair.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    sit_to_stand: { type: 'video', src: 'media/exercises/sit_to_stand.mp4', poster: 'media/exercises/sit_to_stand.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    sit_to_stand_hold: { type: 'video', src: 'media/exercises/sit_to_stand_hold.mp4', poster: 'media/exercises/sit_to_stand_hold.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
     standing_marching: { type: 'image', src: 'media/exercises/standing_marching.jpg', w: 1050, h: 1400 },
     step_ups: { type: 'image', src: 'media/exercises/step_ups.jpg', w: 1050, h: 1400 },
-    tandem_stand: { type: 'image', src: 'media/exercises/tandem_stand.jpg', w: 1050, h: 1400 },
+    tandem_stand: { type: 'video', src: 'media/exercises/tandem_stand.mp4', poster: 'media/exercises/tandem_stand.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
     tandem_walk: { type: 'image', src: 'media/exercises/tandem_walk.jpg', w: 1050, h: 1400 },
-    wall_pushups: { type: 'image', src: 'media/exercises/wall_pushups.jpg', w: 1050, h: 1400 },
-    weight_shifts: { type: 'video', src: 'media/exercises/weight_shifts.mp4', poster: 'media/exercises/weight_shifts.jpg', w: 1050, h: 1400, clipW: 960, clipH: 540 }
+    wall_pushups: { type: 'video', src: 'media/exercises/wall_pushups.mp4', poster: 'media/exercises/wall_pushups.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 },
+    weight_shifts: { type: 'video', src: 'media/exercises/weight_shifts.mp4', poster: 'media/exercises/weight_shifts.jpg', w: 1050, h: 1400, clipW: 720, clipH: 1280 }
   };
 
   function getExerciseMedia(exerciseId) {
@@ -1306,8 +1306,8 @@
     safety_bedroom: { type: 'image', src: 'media/selfcare/safety_bedroom.jpg', w: 1400, h: 1050 },
     safety_kitchen: { type: 'image', src: 'media/selfcare/safety_kitchen.jpg', w: 1400, h: 1050 },
     safety_outdoors: { type: 'image', src: 'media/selfcare/safety_outdoors.jpg', w: 1400, h: 1050 },
-    safety_stairs: { type: 'image', src: 'media/selfcare/safety_stairs.jpg', w: 1050, h: 1400 },
-    test_chair_stand: { type: 'image', src: 'media/selfcare/test_chair_stand.jpg', w: 1050, h: 1400 },
+    safety_stairs: { type: 'image', src: 'media/selfcare/safety_stairs.jpg', w: 1400, h: 1050 },
+    test_chair_stand: { type: 'image', src: 'media/selfcare/test_chair_stand.jpg', w: 1400, h: 1050 },
     test_tug: { type: 'image', src: 'media/selfcare/test_tug.jpg', w: 1400, h: 1050 }
   };
 
@@ -1335,6 +1335,14 @@
   };
 
   var ANATOMY_MEDIA = {
+    bone_loss: { type: 'video', src: 'media/anatomy/anat_bone_loss.mp4', poster: 'media/anatomy/anat_bone_loss.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    build_bone: { type: 'video', src: 'media/anatomy/anat_build_bone.mp4', poster: 'media/anatomy/anat_build_bone.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    calcium_absorption: { type: 'video', src: 'media/anatomy/anat_calcium_absorption.mp4', poster: 'media/anatomy/anat_calcium_absorption.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    dxa_scan: { type: 'video', src: 'media/anatomy/anat_dxa_scan.mp4', poster: 'media/anatomy/anat_dxa_scan.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    hip_fracture: { type: 'video', src: 'media/anatomy/anat_hip_fracture.mp4', poster: 'media/anatomy/anat_hip_fracture.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    muscle_support: { type: 'video', src: 'media/anatomy/anat_muscle_support.mp4', poster: 'media/anatomy/anat_muscle_support.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    slow_breakdown: { type: 'video', src: 'media/anatomy/anat_slow_breakdown.mp4', poster: 'media/anatomy/anat_slow_breakdown.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 },
+    spine_fracture: { type: 'video', src: 'media/anatomy/anat_spine_fracture.mp4', poster: 'media/anatomy/anat_spine_fracture.jpg', w: 1280, h: 720, clipW: 1280, clipH: 720 }
   };
 
   function getAnatomyMedia(key) {
