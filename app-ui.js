@@ -62,7 +62,7 @@
   var detailsChange = { step: null, year: null, sex: null, error: '' };
   var bmdJustSaved = false;
   var chairStandTimer = { running: false, remaining: 30, awaitingReps: false, intervalId: null };
-  var tugTimer = { running: false, elapsed: 0, intervalId: null };
+  var tugTimer = { running: false, elapsed: 0, intervalId: null, notSaved: false };
 
   function defaultState() {
     return {
@@ -157,6 +157,10 @@
       // dose history by moving to the drug it actually stood for.
       C.migrateMedicationId(restored.medication);
       (restored.medicationHistory || []).forEach(C.migrateMedicationId);
+      // Earlier versions kept a walking test stopped straight after it started.
+      if (restored.tracking && restored.tracking.tugTests) {
+        restored.tracking.tugTests = restored.tracking.tugTests.filter(function (x) { return C.isUsableTUG(x.seconds); });
+      }
       return restored;
     } catch (e) {
       return defaultState();
@@ -2600,6 +2604,7 @@
       formatAxis: function (v) { return v.toFixed(0); }
     }) + '</div>';
     html += '<div class="timer-display" id="tugDisplay">' + tugTimer.elapsed.toFixed(1) + ' ' + esc(tr('seconds')) + '</div>';
+    if (tugTimer.notSaved) html += '<p class="status-line warn" role="alert">● ' + esc(tr('tugNotSaved')) + '</p>';
     html += tugTimer.running
       ? '<button type="button" class="btn danger" data-action="stop-tug">' + esc(tr('stopTimer')) + '</button>'
       : '<button type="button" class="btn secondary" data-action="start-tug">' + esc(tr('startTimer')) + '</button>';
@@ -3058,6 +3063,7 @@
   function startTugTimer() {
     tugTimer.running = true;
     tugTimer.elapsed = 0;
+    tugTimer.notSaved = false;
     var startTime = Date.now();
     tugTimer.intervalId = setInterval(function () {
       tugTimer.elapsed = (Date.now() - startTime) / 1000;
@@ -3070,6 +3076,11 @@
     clearInterval(tugTimer.intervalId);
     tugTimer.running = false;
     var seconds = Math.round(tugTimer.elapsed * 10) / 10;
+    if (!C.isUsableTUG(seconds)) {
+      tugTimer.notSaved = true;
+      render();
+      return;
+    }
     state.tracking.tugTests.push({ date: todayStr(), seconds: seconds });
     recomputeBalanceLevel();
     saveState();

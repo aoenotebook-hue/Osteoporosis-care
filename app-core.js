@@ -375,6 +375,7 @@
     tugTitle: t('ลุกเดินจับเวลา (TUG)', 'Timed Up and Go (TUG)'),
     tugChartTitle: t('เวลาที่ใช้ในการลุกเดิน (วินาที)', 'Timed Up and Go (seconds)'),
     tugInstructions: t('ลุกจากเก้าอี้ เดินไปข้างหน้า 3 เมตร เลี้ยวกลับ เดินกลับมานั่ง จับเวลาตั้งแต่เริ่มลุกจนนั่งลง', 'Stand up from the chair, walk 3 metres, turn around, walk back and sit down. Time it from standing to sitting.'),
+    tugNotSaved: t('จับเวลาไม่สมบูรณ์ จึงไม่ได้บันทึก กรุณากดเริ่มแล้วทดสอบใหม่อีกครั้ง', 'That timing was not complete, so it was not saved. Press start and do the test again.'),
     tugPass: t('อยู่ในเกณฑ์ปกติ', 'Within the normal range'),
     tugSlow: t('ใช้เวลา 12 วินาทีขึ้นไป แปลว่าเสี่ยงล้มมากขึ้น ควรบอกแพทย์', 'Taking 12 seconds or more means falls are more likely. Tell your doctor.'),
     startTimer: t('เริ่มจับเวลา', 'Start'),
@@ -732,8 +733,13 @@
   }
 
   var TUG_THRESHOLD_SECONDS = 12;
+  // The range the Sheet accepts. Outside it the timer was not timing a walk:
+  // Stop pressed straight after Start, or the timer left running.
+  function isUsableTUG(seconds) {
+    return typeof seconds === 'number' && seconds >= 1 && seconds <= 300;
+  }
   function meetsTUG(seconds) {
-    return typeof seconds === 'number' && seconds < TUG_THRESHOLD_SECONDS;
+    return isUsableTUG(seconds) && seconds < TUG_THRESHOLD_SECONDS;
   }
 
   var SELF_TEST_FRESH_DAYS = 90;
@@ -2327,7 +2333,7 @@
     chairStandNorm: chairStandNorm,
     meetsChairStandNorm: meetsChairStandNorm,
     TUG_THRESHOLD_SECONDS: TUG_THRESHOLD_SECONDS,
-    meetsTUG: meetsTUG,
+    isUsableTUG: isUsableTUG, meetsTUG: meetsTUG,
     SELF_TEST_FRESH_DAYS: SELF_TEST_FRESH_DAYS,
     LEVEL_SETTLE_DAYS: LEVEL_SETTLE_DAYS,
     MED_CLASSES: MED_CLASSES,
