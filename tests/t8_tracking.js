@@ -17,6 +17,23 @@ function run() {
   });
 
   cases.push({
+    name: 'a walking test stopped at once, or left running, never counts as a pass',
+    fn: function () {
+      var validate = function (s) {
+        return core.validateRecord({
+          token: 'x', schemaVersion: core.PROTOCOL_VERSION, deviceKey: core.encodeDeviceKey(new Uint8Array(32)),
+          patientId: 'HN1', date: '2026-06-01', type: 'checkin', tugSeconds: s
+        }, '2026-06-01').errors.indexOf('invalid tugSeconds') === -1;
+      };
+      [0, 0.1, 0.9, 1, 9.8, 300, 300.1].forEach(function (s) {
+        helpers.assertEqual(core.isUsableTUG(s), validate(s), 'app and Sheet disagree on ' + s);
+      });
+      helpers.assertEqual(core.meetsTUG(0), false);
+      helpers.assertEqual(core.meetsTUG(0.9), false);
+    }
+  });
+
+  cases.push({
     name: 'height re-measurement is due after 6 months',
     fn: function () {
       helpers.assertEqual(core.isHeightCheckDue(null, '2026-06-01'), true);
