@@ -63,7 +63,7 @@
  * patient's): set it to "revoked"; it then cannot write or register again.
  */
 
-var SCRIPT_VERSION = '2026-12-20';
+var SCRIPT_VERSION = '2026-12-31';
 var SHARED_TOKEN = 'mQ6tfi1HQa0fBNbhzt2AoVk_YKMfmX5v';
 var MAX_TEXT = 200;
 var MAX_BODY = 20000;
@@ -106,7 +106,7 @@ var RECORD_SCHEMAS = {
     fields: {
       heightCm: { type: 'number', min: 100, max: 210 },
       chairStandReps: { type: 'integer', min: 0, max: 60 },
-      tugSeconds: { type: 'number', min: 1, max: 300 },
+      tugSeconds: { type: 'number', min: 4, max: 300 },
       safetyScore: { type: 'integer', min: 0, max: 50 },
       falls: { type: 'integer', min: 0, max: 1 },
       missedDoses: { type: 'integer', min: 0, max: 1 },

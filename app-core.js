@@ -734,9 +734,9 @@
 
   var TUG_THRESHOLD_SECONDS = 12;
   // The range the Sheet accepts. Outside it the timer was not timing a walk:
-  // Stop pressed straight after Start, or the timer left running.
+  // Stop pressed too soon after Start, or the timer left running.
   function isUsableTUG(seconds) {
-    return typeof seconds === 'number' && seconds >= 1 && seconds <= 300;
+    return typeof seconds === 'number' && seconds >= 4 && seconds <= 300;
   }
   function meetsTUG(seconds) {
     return isUsableTUG(seconds) && seconds < TUG_THRESHOLD_SECONDS;
@@ -1525,7 +1525,7 @@
       fields: {
         heightCm: { type: 'number', min: 100, max: 210 },
         chairStandReps: { type: 'integer', min: 0, max: 60 },
-        tugSeconds: { type: 'number', min: 1, max: 300 },
+        tugSeconds: { type: 'number', min: 4, max: 300 },
         safetyScore: { type: 'integer', min: 0, max: 50 },
         falls: { type: 'integer', min: 0, max: 1 },
         missedDoses: { type: 'integer', min: 0, max: 1 },

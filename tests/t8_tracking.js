@@ -25,11 +25,12 @@ function run() {
           patientId: 'HN1', date: '2026-06-01', type: 'checkin', tugSeconds: s
         }, '2026-06-01').errors.indexOf('invalid tugSeconds') === -1;
       };
-      [0, 0.1, 0.9, 1, 9.8, 300, 300.1].forEach(function (s) {
+      [0, 0.9, 3.9, 4, 9.8, 300, 300.1].forEach(function (s) {
         helpers.assertEqual(core.isUsableTUG(s), validate(s), 'app and Sheet disagree on ' + s);
       });
       helpers.assertEqual(core.meetsTUG(0), false);
-      helpers.assertEqual(core.meetsTUG(0.9), false);
+      helpers.assertEqual(core.meetsTUG(4), true);
+      helpers.assertEqual(core.meetsTUG(3.9), false);
     }
   });
 

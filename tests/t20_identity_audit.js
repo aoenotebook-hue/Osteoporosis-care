@@ -230,7 +230,7 @@ function run() {
         [{ type: 'checkin', heightCm: '160' }, 'invalid heightCm'],
         [{ type: 'checkin', chairStandReps: 61 }, 'invalid chairStandReps'],
         [{ type: 'checkin', chairStandReps: 10.5 }, 'invalid chairStandReps'],
-        [{ type: 'checkin', tugSeconds: 0 }, 'invalid tugSeconds'],
+        [{ type: 'checkin', tugSeconds: 3.9 }, 'invalid tugSeconds'],
         [{ type: 'checkin', balanceLevel: 4 }, 'invalid balanceLevel'],
         [{ type: 'checkin', boneStatus: 'fine' }, 'invalid boneStatus'],
         [{ type: 'checkin', falls: 2 }, 'invalid falls'],
